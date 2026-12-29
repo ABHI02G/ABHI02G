@@ -1,23 +1,12 @@
 <p align="center">
-  <a href="https://abhinavagowda.is-a.dev/" title="Visit Abhinav's portfolio">
+  <a href="https://abhinavagowda.is-a.dev/" title="View Abhinav’s portfolio">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="assets/light.svg">
-      <img src="assets/dark.svg" alt="Abhinav A Gowda — visit my portfolio" width="100%">
+      <source media="(max-width: 1000px)" srcset="assets/banner-mobile.svg">
+      <img src="assets/banner.svg" width="100%" alt="Abhinav A Gowda — Defensive security, detection engineering and threat hunting. View my portfolio.">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://abhinavagowda.is-a.dev/"><strong>Portfolio</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://linkedin.com/in/abhinavagowda"><strong>LinkedIn</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://abhinavagowda.is-a.dev/contact"><strong>Contact</strong></a>
-</p>
-
-<p align="center">
-  <a href="https://tryhackme.com/p/abhi02g" title="View abhi02g on TryHackMe">
-    <img src="https://cdn-images.tryhackme.com/public-profile/abhi02g/badge-dark-adf32e2f0dbc.png" alt="abhi02g on TryHackMe" width="400">
-  </a>
+  <a href="https://linkedin.com/in/abhinavagowda" title="LinkedIn"><img src="assets/linkedin.svg" width="34%" alt="Abhinav A Gowda on LinkedIn"></a><a href="https://abhinavagowda.is-a.dev/contact" title="Contact"><img src="assets/contact.svg" width="34%" alt="Contact Abhinav A Gowda"></a><a href="https://tryhackme.com/p/abhi02g" title="TryHackMe"><img src="https://cdn-images.tryhackme.com/public-profile/abhi02g/badge-dark-adf32e2f0dbc.png" width="32%" alt="abhi02g on TryHackMe"></a>
 </p>
