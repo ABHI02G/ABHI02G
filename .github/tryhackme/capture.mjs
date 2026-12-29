@@ -4,7 +4,8 @@ import { chromium } from "playwright-core";
 
 // Official public "Automatic updates" embed. No TryHackMe login or cookies.
 const badgeUrl = "https://tryhackme.com/badge/t/a229b5d40c2f2113b657b791f7525e442741b2655a835542d12e32b5fd488bd8cabd46e2791d0b5cb2382d3f117b68c5/embed?theme=dark";
-const browser = await chromium.launch({ channel: "chrome" });
+// Use the same graphical Chrome renderer as the profile preview.
+const browser = await chromium.launch({ channel: "chrome", headless: false });
 try {
   const page = await browser.newPage({
     viewport: { width: 400, height: 172 },
@@ -13,16 +14,25 @@ try {
     colorScheme: "dark",
     locale: "en-US",
   });
-  const response = await page.goto(badgeUrl, { waitUntil: "domcontentloaded" });
-  console.log("TryHackMe badge response:", response?.status());
+  page.on("response", response => {
+    if (response.request().isNavigationRequest()) {
+      console.log("TryHackMe badge response:", response.status());
+    }
+  });
+  await page.goto(badgeUrl, { waitUntil: "domcontentloaded" });
   const card = page.locator(".card.card--dark");
-  await card.waitFor({ state: "visible", timeout: 30_000 });
+  try {
+    await card.waitFor({ state: "visible", timeout: 25_000 });
+  } catch {
+    console.error("No badge was rendered. Page title:", (await page.title()).slice(0, 75));
+    throw new Error("No verified TryHackMe card. Keeping the previous badge.");
+  }
   assert.equal(new URL(page.url()).origin, "https://tryhackme.com");
   await page.evaluate(() => document.fonts.ready);
   await card.locator("img").first().evaluate(img => img.decode());
   const text = (await card.innerText()).replace(/\s+/g, " ").trim();
   assert.match(text, /\babhi02g\b/i, "Unexpected account");
-  assert.match(text, /\b\d+\s+Top\s*[\d.]+%\s+[\d,]+\s+days?\b/i, "Missing badge stats");
+  assert.match(text, /\b\d+\s*(?:Top\s*[\d.]+%|#?[\d,]+|Unranked)\s*[\d,]+\s*days?\b/i, "Missing badge stats");
   const box = await card.boundingBox();
   assert.equal(box.width, 400);
   assert.equal(box.height, 172);
