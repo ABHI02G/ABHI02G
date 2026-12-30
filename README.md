@@ -14,7 +14,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 800px)" srcset="assets/about-mobile.svg">
-    <img src="assets/about.svg" width="100%" alt="I'm Abhinav, a computer science and engineering student in Karnataka, India. My focus is defensive security. I write Python tools to detect SSH brute-force attempts in Linux authentication logs. I practice threat hunting and detection engineering in TryHackMe labs.">
+    <img src="assets/about.svg" width="100%" alt="I'm Abhinav, a computer science and engineering student in Karnataka, India. I write Python tools to detect SSH brute-force attempts on Linux. In TryHackMe labs, I practice threat hunting and detection engineering. I build web apps with TypeScript, Next.js, and PostgreSQL.">
   </picture>
 </p>
 
@@ -36,7 +36,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/tools.svg" width="394" alt="Python, Linux, Bash, Git, Docker, Java, JavaScript, HTML, GitHub and Wireshark">
+  <a href="https://github.com/ABHI02G/ABHI02G/blob/main/STACK.md" title="View my full tech stack"><img src="assets/tools.svg" width="394" alt="My Tech Stack · Linux, Bash, Git, Python, Java, TypeScript, React, Next.js and PostgreSQL. View the full list."></a>
   <a href="https://tryhackme.com/p/abhi02g" title="Open my TryHackMe profile"><img src="assets/tryhackme.svg" width="394" alt="abhi02g on TryHackMe · capability score, ranking and streak"></a>
 </p>
 
