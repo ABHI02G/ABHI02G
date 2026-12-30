@@ -14,7 +14,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 800px)" srcset="assets/about-mobile.svg">
-    <img src="assets/about.svg" width="100%" alt="I'm Abhinav, a computer science engineering student in Karnataka, India. I build Python tools to investigate SSH activity on Linux. I use authentication logs to trace what happened during a login attempt. I practice on TryHackMe and study threat hunting and detection engineering.">
+    <img src="assets/about.svg" width="100%" alt="I'm Abhinav, a computer science and engineering student in Karnataka, India. My focus is defensive security. I write Python tools to detect SSH brute-force attempts in Linux authentication logs. I practice threat hunting and detection engineering in TryHackMe labs.">
   </picture>
 </p>
 
@@ -27,7 +27,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 800px)" srcset="assets/note-mobile.svg">
-    <img src="assets/note.svg" width="100%" alt="Caution. One SSH login can leave several log entries. I group related events before I count attempts.">
+    <img src="assets/note.svg" width="100%" alt="Caution. Failed logins alone do not confirm an attack. Check the source IP, timing, and account history.">
   </picture>
 </p>
 
