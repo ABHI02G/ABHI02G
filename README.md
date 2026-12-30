@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ABHI02G?tab=repositories" title="My repositories"><img src="assets/metrics.svg" width="68%" alt="Stars and forks across my original public repositories, and my GitHub follower count"></a>
+  <a href="https://github.com/ABHI02G?tab=repositories" title="My repositories"><img src="assets/metrics.svg" width="565" alt="Stars and forks across my original public repositories, and my GitHub follower count"></a>
 </p>
 
 <p align="center">
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://abhinavagowda.is-a.dev/" title="Portfolio"><img src="assets/portfolio.svg" width="25%" alt="Portfolio"></a>
-  <a href="https://linkedin.com/in/abhinavagowda" title="LinkedIn"><img src="assets/linkedin.svg" width="25%" alt="LinkedIn"></a>
-  <a href="https://abhinavagowda.is-a.dev/contact" title="Contact"><img src="assets/contact.svg" width="25%" alt="Contact"></a>
+  <a href="https://abhinavagowda.is-a.dev/" title="Portfolio"><img src="assets/portfolio.svg" width="28%" alt="Portfolio"></a>
+  <a href="https://linkedin.com/in/abhinavagowda" title="LinkedIn"><img src="assets/linkedin.svg" width="28%" alt="LinkedIn"></a>
+  <a href="https://abhinavagowda.is-a.dev/contact" title="Contact"><img src="assets/contact.svg" width="28%" alt="Contact"></a>
 </p>
 
 <p align="center">
@@ -32,12 +32,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ABHI02G#year-list-container" title="GitHub contributions"><img src="assets/activity.svg" width="100%" alt="My monthly GitHub contributions over the last 12 months"></a>
+  <a href="https://github.com/ABHI02G#js-contribution-activity-description" title="GitHub contributions"><img src="assets/activity.svg" width="100%" alt="My monthly GitHub contributions over the last 12 months"></a>
 </p>
 
 <p align="center">
-  <img src="assets/tools.svg" width="49%" alt="Python, Linux, Bash, Git, Docker, Java, JavaScript, HTML, GitHub and Wireshark">
-  <a href="https://tryhackme.com/p/abhi02g" title="Open my TryHackMe profile"><img src="assets/tryhackme.svg" width="49%" alt="abhi02g on TryHackMe · official badge with current rank and streak"></a>
+  <img src="assets/tools.svg" width="394" alt="Python, Linux, Bash, Git, Docker, Java, JavaScript, HTML, GitHub and Wireshark">
+  <a href="https://tryhackme.com/p/abhi02g" title="Open my TryHackMe profile"><img src="assets/tryhackme.svg" width="394" alt="abhi02g on TryHackMe · official badge with current rank and streak"></a>
 </p>
 
 <!-- Eye artwork via Pinterest https://i.pinimg.com/474x/6c/8c/e7/6c8ce7bf24d7413e88e1c18b88d063d1.jpg -->
