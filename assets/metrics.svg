@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="696" height="56" viewBox="0 0 696 56" role="img">
+<title>17 STARS, 0 FORKS, 6 FOLLOWERS</title>
+<g font-family="Consolas, 'Liberation Mono', monospace" fill="#f5f5f5"><g transform="translate(0 1)">
+      <rect width="212" height="54" fill="#080808" stroke="#717171"/>
+      <rect width="142" height="54" fill="#f2f2f2"/>
+      <g transform="translate(16 14)" fill="none" stroke="#080808" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3.1 6.4 7 .95-5.06 4.95 1.2 7L12 18l-6.24 3.3 1.2-7L1.9 9.35l7-.95Z"/></g>
+      <text x="52" y="35" font-size="22" font-weight="bold" letter-spacing="1" fill="#090909">STARS</text>
+      <text x="177" y="35" text-anchor="middle" font-size="23">17</text>
+    </g>
+<g transform="translate(228 1)">
+      <rect width="198" height="54" fill="#080808" stroke="#717171"/>
+      <rect width="142" height="54" fill="#f2f2f2"/>
+      <g transform="translate(16 14)" fill="none" stroke="#080808" stroke-width="2" stroke-linejoin="round"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="5" r="2.6"/><circle cx="12" cy="19" r="2.6"/><path d="M6 8v2q0 2 3 2h6q3 0 3-2V8M12 12v4"/></g>
+      <text x="52" y="35" font-size="22" font-weight="bold" letter-spacing="1" fill="#090909">FORKS</text>
+      <text x="170" y="35" text-anchor="middle" font-size="23">0</text>
+    </g>
+<g transform="translate(442 1)">
+      <rect width="254" height="54" fill="#080808" stroke="#717171"/>
+      <rect width="198" height="54" fill="#f2f2f2"/>
+      <g transform="translate(16 14)" fill="none" stroke="#080808" stroke-width="2" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M1.5 21a7.5 7.5 0 0 1 15 0M16 3a4 4 0 0 1 0 8m2 3q4 1 4.5 7"/></g>
+      <text x="52" y="35" font-size="22" font-weight="bold" letter-spacing="1" fill="#090909">FOLLOWERS</text>
+      <text x="226" y="35" text-anchor="middle" font-size="23">6</text>
+    </g></g>
+</svg>
