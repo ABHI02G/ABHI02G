@@ -2,7 +2,7 @@
   <a href="https://abhinavagowda.is-a.dev/" title="Open my portfolio">
     <picture>
       <source media="(max-width: 800px)" srcset="assets/banner-mobile.gif">
-      <img src="assets/banner.gif" width="100%" alt="Abhinav A Gowda · @ABHI02G · Defensive security, detection engineering and threat hunting. Open my portfolio.">
+      <img src="assets/banner.gif" width="100%" alt="Abhinav · Open my portfolio. Animated pixel art of a computer overlooking the city at night.">
     </picture>
   </a>
 </p>
@@ -37,8 +37,9 @@
 
 <p align="center">
   <img src="assets/tools.svg" width="394" alt="Python, Linux, Bash, Git, Docker, Java, JavaScript, HTML, GitHub and Wireshark">
-  <a href="https://tryhackme.com/p/abhi02g" title="Open my TryHackMe profile"><img src="assets/tryhackme.svg" width="394" alt="abhi02g on TryHackMe · official badge with current rank and streak"></a>
+  <a href="https://tryhackme.com/p/abhi02g" title="Open my TryHackMe profile"><img src="assets/tryhackme.svg" width="394" alt="abhi02g on TryHackMe · capability score, ranking and streak"></a>
 </p>
 
-<!-- Eye artwork via Pinterest https://i.pinimg.com/474x/6c/8c/e7/6c8ce7bf24d7413e88e1c18b88d063d1.jpg -->
+<!-- Astronaut sticker via Pinterest https://i.pinimg.com/474x/87/1a/4a/871a4a613098cc95015ab11c488a205a.jpg -->
+<!-- Original pixel scene inspired by https://i.pinimg.com/474x/9b/29/ee/9b29ee4e950faac2ff26e5b25796cb26.jpg -->
 <!-- Technology marks from Simple Icons https://simpleicons.org/ -->

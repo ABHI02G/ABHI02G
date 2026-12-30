@@ -2,14 +2,14 @@ name: Update TryHackMe badge and GitHub stats
 
 on:
   schedule:
-    - cron: "17 2,14 * * *"
+    - cron: "17 2 * * *"
+    - cron: "17 14 * * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "README.md"
-      - ".github/tryhackme/card.png"
-      - ".github/tryhackme/render.mjs"
+      - ".github/tryhackme/**"
       - ".github/workflows/tryhackme.yml"
 
 concurrency:
@@ -19,29 +19,57 @@ concurrency:
 permissions: {}
 
 jobs:
+  widget:
+    if: >-
+      github.ref == 'refs/heads/main' && github.repository == 'ABHI02G/ABHI02G' &&
+      github.event.schedule != '17 14 * * *' &&
+      github.event.head_commit.message != 'Refresh verified TryHackMe stats'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      stats: ${{ steps.check.outputs.stats }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - name: Install locked widget client
+        run: npm ci --prefix .github/tryhackme --ignore-scripts --no-audit --no-fund
+      - name: Verify the public TryHackMe widget
+        id: check
+        run: node .github/tryhackme/widget.mjs
+
   publish:
-    if: github.ref == 'refs/heads/main' && github.repository == 'ABHI02G/ABHI02G'
+    needs: widget
+    if: >-
+      (cancelled() == false) && github.ref == 'refs/heads/main' && github.repository == 'ABHI02G/ABHI02G'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           ref: main
-      - name: Verify and style the latest official card
-        run: node .github/tryhackme/render.mjs --card
+      - name: Render the latest verified stats without a profile picture
+        env:
+          THM_STATS: ${{ needs.widget.outputs.stats }}
+        run: |
+          # An intervening sync may have supplied newer data.
+          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then unset THM_STATS; fi
+          node .github/tryhackme/render.mjs --card
       - name: Count stars, forks, followers and monthly contributions
         id: github_stats
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: node .github/tryhackme/render.mjs --github
-      - name: Publish only changed profile images
+      - name: Publish only changed profile data
         shell: bash
         run: |
           set -euo pipefail
-          git add -- assets/tryhackme.svg
+          git add -- .github/tryhackme/stats.json assets/tryhackme.svg
           if [[ "${{ steps.github_stats.outcome }}" == "success" ]]; then
             git add -- assets/metrics.svg assets/activity.svg
           fi

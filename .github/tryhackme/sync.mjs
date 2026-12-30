@@ -1,6 +1,6 @@
 // Run the installed copy locally. Never execute files from the fetched repository.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, appendFileSync, statSync, writeFileSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, appendFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const origin = "https://github.com/ABHI02G/ABHI02G.git";
-const target = ".github/tryhackme/card.png";
+const target = ".github/tryhackme/stats.json";
 const opts = { windowsHide: true, timeout: 90000, encoding: "utf8" };
 function log(message) {
   if (existsSync("sync.log") && statSync("sync.log").size > 128000) writeFileSync("sync.log", "");
@@ -30,7 +30,7 @@ function findGit() {
   }
 }
 async function refresh() {
-  const { stats } = await import("./capture.mjs");
+  await import("./widget.mjs");
   const exe = findGit();
   const dir = mkdtempSync(join(tmpdir(), "abhi02g-card-"));
   const git = (...args) => execFileSync(exe, args, {
@@ -41,26 +41,18 @@ async function refresh() {
     git("fetch", "--quiet", "--no-tags", "--depth=1", origin, "refs/heads/main");
     const base = git("rev-parse", "FETCH_HEAD");
     const old = git("rev-parse", "--verify", base + ":" + target);
-    // The avatar is animated. A different frame alone is not a stats update.
-    const state = hash => JSON.stringify({ stats, hash });
-    if (existsSync("published.json") && readFileSync("published.json", "utf8") === state(old)) {
-      return log("Verified. Stats unchanged.");
-    }
-    const blob = git("hash-object", "-w", "--", join(process.cwd(), "card.png"));
-    if (blob === old) {
-      writeFileSync("published.json", state(old));
-      return log("Verified. No change.");
-    }
+    const blob = git("hash-object", "-w", "--", join(process.cwd(), "stats.json"));
+    if (blob === old) return log("Verified. Stats unchanged.");
     git("read-tree", base);
     git("update-index", "--cacheinfo", "100644," + blob + "," + target);
     const tree = git("write-tree");
     assert.equal(git("diff-tree", "--no-commit-id", "--name-only", "-r", base, tree), target);
     if (process.argv.includes("--check")) return log("Verified. New badge ready, check only.");
     const revision = git("-c", "user.name=ABHI02G badge sync", "-c", "user.email=badge@abhi02g.invalid",
-      "commit-tree", tree, "-p", base, "-m", "Sync public TryHackMe card");
+      "commit-tree", tree, "-p", base, "-m", "Refresh verified TryHackMe stats");
     // A concurrent update to main rejects this push. Never force or rewrite history.
     git("push", "--quiet", origin, revision + ":refs/heads/main");
-    writeFileSync("published.json", state(blob));
+
     log("Sent updated card " + revision.slice(0, 10));
   } finally {
     assert.ok(dir.startsWith(join(tmpdir(), "abhi02g-card-")));
