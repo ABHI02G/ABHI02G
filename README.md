@@ -1,12 +1,44 @@
 <p align="center">
-  <a href="https://abhinavagowda.is-a.dev/" title="View Abhinav’s portfolio">
+  <a href="https://abhinavagowda.is-a.dev/" title="Open my portfolio">
     <picture>
-      <source media="(max-width: 1000px)" srcset="assets/banner-mobile.svg">
-      <img src="assets/banner.svg" width="100%" alt="Abhinav A Gowda — Defensive security, detection engineering and threat hunting. View my portfolio.">
+      <source media="(max-width: 800px)" srcset="assets/banner-mobile.gif">
+      <img src="assets/banner.gif" width="100%" alt="Abhinav A Gowda · @ABHI02G · Defensive security, detection engineering and threat hunting. Open my portfolio.">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://linkedin.com/in/abhinavagowda" title="LinkedIn"><img src="assets/linkedin.svg" width="34%" alt="Abhinav A Gowda on LinkedIn"></a><a href="https://abhinavagowda.is-a.dev/contact" title="Contact"><img src="assets/contact.svg" width="34%" alt="Contact Abhinav A Gowda"></a><a href="https://tryhackme.com/p/abhi02g" title="TryHackMe"><img src="https://cdn-images.tryhackme.com/public-profile/abhi02g/badge-dark-adf32e2f0dbc.png" width="32%" alt="abhi02g on TryHackMe"></a>
+  <a href="https://github.com/ABHI02G?tab=repositories" title="My repositories"><img src="assets/metrics.svg" width="68%" alt="Stars and forks across my original public repositories, and my GitHub follower count"></a>
 </p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 800px)" srcset="assets/about-mobile.svg">
+    <img src="assets/about.svg" width="100%" alt="I'm Abhinav, a computer science engineering student in Karnataka, India. I build Python tools to investigate SSH activity on Linux. I use authentication logs to trace what happened during a login attempt. I practice on TryHackMe and study threat hunting and detection engineering.">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://abhinavagowda.is-a.dev/" title="Portfolio"><img src="assets/portfolio.svg" width="25%" alt="Portfolio"></a>
+  <a href="https://linkedin.com/in/abhinavagowda" title="LinkedIn"><img src="assets/linkedin.svg" width="25%" alt="LinkedIn"></a>
+  <a href="https://abhinavagowda.is-a.dev/contact" title="Contact"><img src="assets/contact.svg" width="25%" alt="Contact"></a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 800px)" srcset="assets/note-mobile.svg">
+    <img src="assets/note.svg" width="100%" alt="Caution. One SSH login can leave several log entries. I group related events before I count attempts.">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ABHI02G#year-list-container" title="GitHub contributions"><img src="assets/activity.svg" width="100%" alt="My monthly GitHub contributions over the last 12 months"></a>
+</p>
+
+<p align="center">
+  <img src="assets/tools.svg" width="49%" alt="Python, Linux, Bash, Git, Docker, Java, JavaScript, HTML, GitHub and Wireshark">
+  <a href="https://tryhackme.com/p/abhi02g" title="Open my TryHackMe profile"><img src="assets/tryhackme.svg" width="49%" alt="abhi02g on TryHackMe · official badge with current rank and streak"></a>
+</p>
+
+<!-- Eye artwork via Pinterest https://i.pinimg.com/474x/6c/8c/e7/6c8ce7bf24d7413e88e1c18b88d063d1.jpg -->
+<!-- Technology marks from Simple Icons https://simpleicons.org/ -->

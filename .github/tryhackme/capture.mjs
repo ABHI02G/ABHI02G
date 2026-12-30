@@ -6,6 +6,7 @@ import { chromium } from "playwright-core";
 const badgeUrl = "https://tryhackme.com/badge/t/a229b5d40c2f2113b657b791f7525e442741b2655a835542d12e32b5fd488bd8cabd46e2791d0b5cb2382d3f117b68c5/embed?theme=dark";
 // Use a new, isolated Chrome session for the public card.
 const browser = await chromium.launch({ channel: "chrome", headless: true });
+export let stats;
 try {
   const page = await browser.newPage({
     viewport: { width: 400, height: 172 },
@@ -33,6 +34,7 @@ try {
   const text = (await card.innerText()).replace(/\s+/g, " ").trim();
   assert.match(text, /\babhi02g\b/i, "Unexpected account");
   assert.match(text, /\b\d+\s*(?:Top\s*[\d.]+%|#?[\d,]+|Unranked)\s*[\d,]+\s*days?\b/i, "Missing badge stats");
+  stats = text;
   const box = await card.boundingBox();
   assert.equal(box.width, 400);
   assert.equal(box.height, 172);
