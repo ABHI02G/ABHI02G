@@ -1,4 +1,5 @@
-name: Refresh TryHackMe badge
+name: Update TryHackMe badge and GitHub stats
+
 on:
   schedule:
     - cron: "17 2,14 * * *"
@@ -6,66 +7,50 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/tryhackme/**"
+      - ".github/tryhackme/card.png"
+      - ".github/tryhackme/render.mjs"
       - ".github/workflows/tryhackme.yml"
 
 concurrency:
   group: profile-tryhackme
   cancel-in-progress: false
+
 permissions: {}
 
 jobs:
-  capture:
+  publish:
     if: github.ref == 'refs/heads/main' && github.repository == 'ABHI02G/ABHI02G'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    outputs:
-      changed: ${{ steps.capture.outputs.changed }}
-    steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          persist-credentials: false
-      - name: Install the locked browser client
-        run: npm ci --prefix .github/tryhackme --ignore-scripts --no-audit --no-fund
-      - name: Render and verify the public badge
-        id: capture
-        run: xvfb-run -a node .github/tryhackme/capture.mjs
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.capture.outputs.changed == 'true'
-        with:
-          name: badge
-          path: tryhackme.png
-          if-no-files-found: error
-          retention-days: 1
-
-  publish:
-    needs: capture
-    if: needs.capture.outputs.changed == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 4
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           ref: main
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: badge
-          path: ${{ runner.temp }}/badge
-      - name: Update only the profile badge
+      - name: Verify and style the latest official card
+        run: node .github/tryhackme/render.mjs --card
+      - name: Count stars, forks, followers and monthly contributions
+        id: github_stats
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/tryhackme/render.mjs --github
+      - name: Publish only changed profile images
         shell: bash
         run: |
           set -euo pipefail
-          file="$RUNNER_TEMP/badge/tryhackme.png"
-          test -f "$file" && test ! -L "$file" || exit 1
-          file --brief "$file" | grep -q '^PNG image data, 800 x 344,'
-          install -m 0644 "$file" assets/tryhackme.png
-          git add -- assets/tryhackme.png
+          git add -- assets/tryhackme.svg
+          if [[ "${{ steps.github_stats.outcome }}" == "success" ]]; then
+            git add -- assets/metrics.svg assets/activity.svg
+          fi
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh TryHackMe badge' -- assets/tryhackme.png
+          git commit -m 'Refresh profile stats and TryHackMe badge'
           git push origin HEAD:main
+      - name: Report an incomplete GitHub calendar
+        if: steps.github_stats.outcome == 'failure'
+        run: |
+          echo "::error::GitHub data unavailable. Kept the previous chart and counters."
+          exit 1

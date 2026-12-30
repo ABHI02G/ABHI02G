@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
-import { readFile, writeFile, appendFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { chromium } from "playwright-core";
 
 // Official public "Automatic updates" embed. No TryHackMe login or cookies.
 const badgeUrl = "https://tryhackme.com/badge/t/a229b5d40c2f2113b657b791f7525e442741b2655a835542d12e32b5fd488bd8cabd46e2791d0b5cb2382d3f117b68c5/embed?theme=dark";
-// Use the same graphical Chrome renderer as the profile preview.
-const browser = await chromium.launch({ channel: "chrome", headless: false });
+// Use a new, isolated Chrome session for the public card.
+const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
   const page = await browser.newPage({
     viewport: { width: 400, height: 172 },
@@ -40,16 +40,8 @@ try {
   assert.ok(png.length > 10_000 && png.length < 1_000_000, "Unexpected badge size");
   assert.equal(png.readUInt32BE(16), 800);
   assert.equal(png.readUInt32BE(20), 344);
-  const previous = await readFile("assets/tryhackme.png").catch(err => {
-    if (err.code === "ENOENT") return Buffer.alloc(0);
-    throw err;
-  });
-  const changed = !previous.equals(png);
-  if (changed) await writeFile("tryhackme.png", png);
-  if (process.env.GITHUB_OUTPUT) {
-    await appendFile(process.env.GITHUB_OUTPUT, "changed=" + changed + "\n");
-  }
-  console.log(changed ? "Validated new TryHackMe badge." : "Badge already current.");
+  await writeFile("card.png", png);
+  console.log("Verified official card:", text);
 } finally {
   await browser.close();
 }
