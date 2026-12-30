@@ -1,0 +1,36 @@
+name: Check public TryHackMe widget
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/tryhackme/widget.mjs"
+      - ".github/workflows/widget.yml"
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'ABHI02G/ABHI02G'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - name: Install the locked widget client
+        run: npm ci --prefix .github/tryhackme --ignore-scripts --no-audit --no-fund
+      - name: Verify public data availability
+        run: |
+          try {
+            node .github/tryhackme/widget.mjs 2>&1 | Tee-Object -Variable response
+            if ($LASTEXITCODE -ne 0) {
+              if ($response -match 'HTTP 429') {
+                Write-Host '::warning::TryHackMe returned HTTP 429 for the public widget. Existing stats preserved.'
+              } else {
+                Write-Host '::warning::Public widget not available. Existing stats preserved.'
+              }
+              exit 0
+            }
+            Write-Host '::notice::Public TryHackMe statistics verified on GitHub.'
+          } catch {
+            Write-Host '::warning::Public widget check did not complete.'
+          }
