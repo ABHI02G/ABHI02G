@@ -24,6 +24,15 @@
   <a href="https://abhinavagowda.is-a.dev/contact" title="Contact"><img src="assets/contact.svg" width="28%" alt="Contact"></a>
 </p>
 
+## Selected projects
+
+| Project | What I built |
+| --- | --- |
+| [Gargoyle22](https://github.com/ABHI02G/Gargoyle22) | A Python terminal dashboard that tracks failed SSH logins and supports temporary nftables bans on Linux. |
+| [Student Sphere](https://github.com/ABHI02G/Student_Sphere) | A Flask study dashboard with a daily tracker, CSV exports and quizzes. |
+| [Java mini games](https://github.com/ABHI02G/Java_Mini_Game) | Two Swing games that explore keyboard input, game loops and saved progress. |
+| [LifeLink](https://github.com/ABHI02G/Life_Link) | A prototype for exploring hospital inventory and appointment workflows with synthetic data. |
+
 <p align="center">
   <picture>
     <source media="(max-width: 800px)" srcset="assets/note-mobile.svg">
